@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Secrets and local files
+.env
+.vscode/
+.DS_Store
+
+# Patient history database (dummy data only, never commit)
+data/patients.db
+*.db
+
+# MLflow local runs
+mlruns/
+
+# Build output
+build.zip
