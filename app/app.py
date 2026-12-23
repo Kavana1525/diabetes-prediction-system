@@ -1,5 +1,13 @@
 """Streamlit web app for the Diabetes Prediction and Healthcare Support System."""
+import sys
+from pathlib import Path
+
 import streamlit as st
+
+# Let "from src..." work with "streamlit run app/app.py"
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from src.predict import predict_risk  # noqa: E402
 
 DISCLAIMER = ("This is a student project for preliminary risk screening, "
               "not a medical diagnosis.")
@@ -43,17 +51,6 @@ def get_inputs():
             "Diabetes pedigree function (family history score)", 0.05, 2.5, 0.4),
         "Age": st.number_input("Age (21 or above)", 21, 90, 30),
     }
-
-
-# STAND-IN: delete when Member 3's src/predict.py is merged
-def predict_risk(input_dict):
-    """Fake result based only on glucose, to test the three colours."""
-    glucose = input_dict["Glucose"]
-    if glucose < 100:
-        return {"prediction": 0, "risk_percent": 12.0, "risk_level": "Low"}
-    if glucose <= 140:
-        return {"prediction": 0, "risk_percent": 42.0, "risk_level": "Moderate"}
-    return {"prediction": 1, "risk_percent": 78.0, "risk_level": "High"}
 
 
 def show_result(result):
