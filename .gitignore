@@ -19,3 +19,5 @@ mlruns/
 
 # Build output
 build.zip
+
+reports/

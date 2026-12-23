@@ -20,11 +20,11 @@ Python, Pandas, NumPy, Scikit-learn, XGBoost, LightGBM, MLflow, Streamlit, SQLit
 ## Team
 | Member | Role |
 |---|---|
-| Member 1 (name) | Team Leader + ML Model Training |
-| Member 2 (name) | Data Preprocessing + EDA |
-| Member 3 (name) | Prediction Module |
-| Member 4 (name) | Application Development |
-| Member 5 (name) | Testing + CI/CD + Release |
+| Member 1 Kavana A | Team Leader + ML Model Training |
+| Member 2 Inchara | Data Preprocessing + EDA |
+| Member 3 Yashawini | Prediction Module |
+| Member 4 Lahari G P  | Application Development |
+| Member 5 Brund H N| Testing + CI/CD + Release |
 
 ## Setup
 ```bash
