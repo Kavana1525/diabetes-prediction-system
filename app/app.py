@@ -24,6 +24,13 @@ LIMITS = {
     "Age": (21, 90),
 }
 
+# Advice shown under the result, one for each risk level
+ADVICE = {
+    "Low": "Keep up healthy habits and have regular check-ups.",
+    "Moderate": "Consider consulting a healthcare professional for proper laboratory tests.",
+    "High": "Please consult a healthcare professional soon for proper laboratory tests.",
+}
+
 
 def validate_inputs(inputs):
     """Return a list of error messages. An empty list means all values are fine."""
@@ -54,10 +61,11 @@ def get_inputs():
 
 
 def show_result(result):
-    """Show the percentage and level in green, amber or red."""
+    """Show the percentage, level and consultation message."""
     boxes = {"Low": st.success, "Moderate": st.warning, "High": st.error}
     level = result["risk_level"]
     boxes[level](f"{level} risk: {result['risk_percent']:.1f}%")
+    st.write(ADVICE[level])
 
 
 def register_patient():
@@ -67,7 +75,10 @@ def register_patient():
         if name.strip():
             count = st.session_state.get("patient_count", 0) + 1
             st.session_state["patient_count"] = count
-            st.session_state["patient"] = {"id": f"P{count:03d}", "name": name.strip()}
+            st.session_state["patient"] = {
+                "patient_id": f"P{count:03d}",
+                "name": name.strip(),
+            }
         else:
             st.error("Please enter a name.")
     return st.session_state.get("patient")
@@ -81,7 +92,7 @@ def main():
     patient = register_patient()
     if patient is None:
         st.stop()
-    st.write(f"Patient: **{patient['name']}** ({patient['id']})")
+    st.write(f"Patient: **{patient['name']}** ({patient['patient_id']})")
 
     inputs = get_inputs()
 
