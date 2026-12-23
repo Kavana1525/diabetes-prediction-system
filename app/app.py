@@ -1,5 +1,13 @@
 """Streamlit web app for the Diabetes Prediction and Healthcare Support System."""
+import sys
+from pathlib import Path
+
 import streamlit as st
+
+# Let "from src..." work with "streamlit run app/app.py"
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from src.predict import predict_risk  # noqa: E402
 
 DISCLAIMER = ("This is a student project for preliminary risk screening, "
               "not a medical diagnosis.")
@@ -14,6 +22,13 @@ LIMITS = {
     "BMI": (10, 70),
     "DiabetesPedigreeFunction": (0.05, 2.5),
     "Age": (21, 90),
+}
+
+# Advice shown under the result, one for each risk level
+ADVICE = {
+    "Low": "Keep up healthy habits and have regular check-ups.",
+    "Moderate": "Consider consulting a healthcare professional for proper laboratory tests.",
+    "High": "Please consult a healthcare professional soon for proper laboratory tests.",
 }
 
 
@@ -45,28 +60,40 @@ def get_inputs():
     }
 
 
-# STAND-IN: delete when Member 3's src/predict.py is merged
-def predict_risk(input_dict):
-    """Fake result based only on glucose, to test the three colours."""
-    glucose = input_dict["Glucose"]
-    if glucose < 100:
-        return {"prediction": 0, "risk_percent": 12.0, "risk_level": "Low"}
-    if glucose <= 140:
-        return {"prediction": 0, "risk_percent": 42.0, "risk_level": "Moderate"}
-    return {"prediction": 1, "risk_percent": 78.0, "risk_level": "High"}
-
-
 def show_result(result):
-    """Show the percentage and level in green, amber or red."""
+    """Show the percentage, level and consultation message."""
     boxes = {"Low": st.success, "Moderate": st.warning, "High": st.error}
     level = result["risk_level"]
     boxes[level](f"{level} risk: {result['risk_percent']:.1f}%")
+    st.write(ADVICE[level])
+
+
+def register_patient():
+    """Show the name box and keep the patient for the whole session."""
+    name = st.text_input("Patient name (dummy names only)")
+    if st.button("Register"):
+        if name.strip():
+            count = st.session_state.get("patient_count", 0) + 1
+            st.session_state["patient_count"] = count
+            st.session_state["patient"] = {
+                "patient_id": f"P{count:03d}",
+                "name": name.strip(),
+            }
+        else:
+            st.error("Please enter a name.")
+    return st.session_state.get("patient")
 
 
 def main():
-    """Build the page: disclaimer, form, button and result."""
+    """Build the page: disclaimer, registration, form, button and result."""
     st.title("Diabetes Risk Screening")
     st.info(DISCLAIMER)
+
+    patient = register_patient()
+    if patient is None:
+        st.stop()
+    st.write(f"Patient: **{patient['name']}** ({patient['patient_id']})")
+
     inputs = get_inputs()
 
     if st.button("Check risk"):
