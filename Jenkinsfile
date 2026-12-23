@@ -23,7 +23,7 @@ pipeline {
                         sh '.venv/bin/python -m pip install --upgrade pip'
                         sh '.venv/bin/python -m pip install -r requirements.txt'
                     } else {
-                        bat 'python -m venv .venv'
+                        bat '"C:\\Users\\brund\\AppData\\Local\\Programs\\Python\\Python312\\python.exe" -m venv .venv'
                         bat '.venv\\Scripts\\python.exe -m pip install --upgrade pip'
                         bat '.venv\\Scripts\\python.exe -m pip install -r requirements.txt'
                     }
