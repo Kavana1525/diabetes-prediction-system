@@ -60,10 +60,29 @@ def show_result(result):
     boxes[level](f"{level} risk: {result['risk_percent']:.1f}%")
 
 
+def register_patient():
+    """Show the name box and keep the patient for the whole session."""
+    name = st.text_input("Patient name (dummy names only)")
+    if st.button("Register"):
+        if name.strip():
+            count = st.session_state.get("patient_count", 0) + 1
+            st.session_state["patient_count"] = count
+            st.session_state["patient"] = {"id": f"P{count:03d}", "name": name.strip()}
+        else:
+            st.error("Please enter a name.")
+    return st.session_state.get("patient")
+
+
 def main():
-    """Build the page: disclaimer, form, button and result."""
+    """Build the page: disclaimer, registration, form, button and result."""
     st.title("Diabetes Risk Screening")
     st.info(DISCLAIMER)
+
+    patient = register_patient()
+    if patient is None:
+        st.stop()
+    st.write(f"Patient: **{patient['name']}** ({patient['id']})")
+
     inputs = get_inputs()
 
     if st.button("Check risk"):
