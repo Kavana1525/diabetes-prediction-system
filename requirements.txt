@@ -9,5 +9,5 @@ matplotlib>=3.7
 seaborn>=0.12
 streamlit>=1.30
 reportlab>=4.0
-pytest>=8.0
+pytest>=8.1
 flake8>=6.0
