@@ -15,3 +15,13 @@ Our project is divided into five modules, so that each member can work on one pa
 **Testing and CI/CD.** This module runs the tests automatically and builds the project whenever code is pushed.
 
 Our system is only for early risk screening. It is not a medical diagnosis.
+
+## 5.2 Task Allocation
+
+| Member | Name | Module | Main files |
+|---|---|---|---|
+| 1 | Kavana | Team Leader and Model Training | train.py |
+| 2 | Inchara | Data Preprocessing and PDF Report | preprocess.py, report.py |
+| 3 | Yashaswini | Prediction and Patient History | predict.py, database.py |
+| 4 | Lahari | Application Development | app.py |
+| 5 | Brunda | Testing and CI/CD | Jenkinsfile, tests 
