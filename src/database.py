@@ -46,3 +46,15 @@ def save_assessment(patient, inputs, result, db_path=DB_PATH):
     with closing(sqlite3.connect(db_path)) as connection:
         with connection:
             return connection.execute(sql, values).lastrowid
+
+
+def get_history(patient_id, db_path=DB_PATH):
+    """Return this patient's assessments, newest first, as a list of dicts."""
+    init_db(db_path)
+    with closing(sqlite3.connect(db_path)) as connection:
+        connection.row_factory = sqlite3.Row  # lets each row become a dict
+        rows = connection.execute(
+            "SELECT * FROM assessments WHERE patient_id = ? ORDER BY date DESC, id DESC",
+            (patient_id,),
+        ).fetchall()
+    return [dict(row) for row in rows]
