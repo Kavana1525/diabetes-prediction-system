@@ -1,6 +1,7 @@
 """Patient history stored in a SQLite database."""
 import sqlite3
 from contextlib import closing
+from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,3 +23,26 @@ def init_db(path=DB_PATH):
                     risk_percent REAL, risk_level TEXT
                 )
             """)
+
+
+INPUT_COLUMNS = [
+    "Pregnancies", "Glucose", "BloodPressure", "SkinThickness",
+    "Insulin", "BMI", "DiabetesPedigreeFunction", "Age",
+]
+
+
+def save_assessment(patient, inputs, result, db_path=DB_PATH):
+    """Save one assessment and return its row id."""
+    init_db(db_path)
+    columns = ["patient_id", "name", "date"] + INPUT_COLUMNS + ["risk_percent", "risk_level"]
+    values = [patient["patient_id"], patient["name"], datetime.now().isoformat()]
+    values += [inputs[column] for column in INPUT_COLUMNS]
+    values += [result["risk_percent"], result["risk_level"]]
+
+    # One ? per value, so user text is never read as SQL
+    marks = ", ".join("?" for _ in values)
+    sql = f"INSERT INTO assessments ({', '.join(columns)}) VALUES ({marks})"
+
+    with closing(sqlite3.connect(db_path)) as connection:
+        with connection:
+            return connection.execute(sql, values).lastrowid
