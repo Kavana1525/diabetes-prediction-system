@@ -55,3 +55,36 @@ def predict_risk(input_dict, model=None):
         "risk_percent": risk_percent,
         "risk_level": get_risk_level(risk_percent),
     }
+
+
+DATA_PATH = ROOT / "data" / "diabetes.csv"
+# In these columns, 0 really means "missing"
+ZERO_MEANS_MISSING = ["Glucose", "BloodPressure", "SkinThickness", "Insulin", "BMI"]
+
+
+def get_insights(input_dict, model=None):
+    """Return 3 short sentences about the main factors for this person."""
+    if model is None:
+        model = load_model()
+    predict_risk(input_dict, model)  # reuses the input checks
+
+    data = pd.read_csv(DATA_PATH)
+    data[ZERO_MEANS_MISSING] = data[ZERO_MEANS_MISSING].replace(0, float("nan"))
+
+    scores = {}
+    for name, importance in zip(model.feature_names_in_, model.feature_importances_):
+        if name in ZERO_MEANS_MISSING and input_dict[name] == 0:
+            continue  # value not provided
+        # How far from average, on the same scale for every column
+        distance = (input_dict[name] - data[name].mean()) / data[name].std()
+        scores[str(name)] = distance * importance
+
+    top_three = sorted(scores, key=scores.get, reverse=True)[:3]
+
+    sentences = []
+    for name in top_three:
+        if scores[name] > 0:
+            sentences.append(f"{name} is higher than average and contributed to this result.")
+        else:
+            sentences.append(f"{name} is not above average and was considered in this result.")
+    return sentences
