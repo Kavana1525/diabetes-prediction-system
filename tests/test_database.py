@@ -13,3 +13,8 @@ def test_save_and_get_history(tmp_path):
     assert len(history) == 1
     assert history[0]["id"] == row_id
     assert history[0]["risk_level"] == "Low"
+
+
+
+def test_unknown_patient_has_no_history(tmp_path):
+    assert get_history("P999", tmp_path / "test.db") == []
