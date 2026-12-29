@@ -1,47 +1,56 @@
 # Diabetes Prediction and Healthcare Support System
 
-A machine learning web app that estimates a person's diabetes risk (Low, Moderate or High) from 8 health values, explains the main contributing factors, saves assessment history, and creates a downloadable PDF report.
+A machine learning web app that estimates a person's diabetes risk (Low, Moderate or High) from 8 health values.
 
 > **Disclaimer:** This is a student project for preliminary risk screening. It is not a medical diagnosis. Only a healthcare professional can diagnose diabetes. Only dummy patient data is used.
 
-## Features
-- Patient registration
-- Diabetes risk prediction with percentage and Low / Moderate / High level
-- Health insights (factors that contributed to the result)
-- Downloadable PDF report
-- Previous assessment history (SQLite)
+![App input form](screenshots/app_form.png)
+
+## What it does
+- Predicts diabetes risk with a percentage and a Low / Moderate / High level (in the app)
+- Has modules for health insights, PDF reports and assessment history (SQLite), still to be connected to the app
 
 ## Dataset
-Pima Indians Diabetes Database (Kaggle, by UCI Machine Learning): 768 rows, 8 health features and an Outcome column. It covers women aged 21 and above from one population.
+[Pima Indians Diabetes Database](https://www.kaggle.com/datasets/uciml/pima-indians-diabetes-database) (Kaggle, by UCI Machine Learning): 768 rows, 8 health features and an Outcome column. It covers women aged 21 and above from one population, so the model is not a general predictor.
 
-## Tech stack
-Python, Pandas, NumPy, Scikit-learn, XGBoost, LightGBM, MLflow, Streamlit, SQLite, ReportLab, Pytest, GitHub Actions
+## Model
+Four models were compared. LightGBM had the best F1 score (0.648), with accuracy 0.760. See `notebooks/02_model_comparison.ipynb`.
 
-## Team
-| Member | Role |
-|---|---|
-| Member 1 Kavana A | Team Leader + ML Model Training |
-| Member 2 Inchara | Data Preprocessing + EDA |
-| Member 3 Yashawini | Prediction Module |
-| Member 4 Lahari G P  | Application Development |
-| Member 5 Brund H N| Testing + CI/CD + Release |
+## Technologies
+Python, Pandas, NumPy, Scikit-learn, XGBoost, LightGBM, MLflow, Streamlit, SQLite, ReportLab, Pytest, flake8, Jenkins
 
-## Setup
+## Install
 ```bash
-git clone <repo-url>
+git clone https://github.com/Kavana1525/diabetes-prediction-system.git
 cd diabetes-prediction-system
 python -m venv .venv
-.venv\Scripts\activate        # Windows
-# source .venv/bin/activate   # Mac/Linux
+.venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
 ## Run
 ```bash
-python src/train.py           # trains the models and saves models/model.pkl
-streamlit run app/app.py      # starts the web app
-pytest tests/ -v              # runs the tests
+python src/train.py
+python -m streamlit run app/app.py
+python -m pytest tests/ -v
 ```
 
-## Project status
-Work in progress.
+## Jenkins pipeline
+The `Jenkinsfile` runs these stages:
+1. Checkout the code
+2. Install dependencies
+3. Code style check (flake8)
+4. Train the model
+5. Run automated tests (pytest)
+6. Package the build as `build.zip`
+
+![Jenkins pipeline stages](screenshots/jenkins-main-stages.png)
+
+## Team
+| Member | Role |
+|---|---|
+| Kavana A | Team Leader, Model Training |
+| Inchara | Data Preparation and Reporting |
+| Yashaswini B | Prediction Module |
+| Lahari G P | Application Development |
+| Brunda H N | Testing, CI/CD, Release |
