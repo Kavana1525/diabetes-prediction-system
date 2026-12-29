@@ -1,5 +1,6 @@
 """Tests for the input handling in app/app.py."""
-from app.app import LIMITS, get_inputs, validate_inputs
+from app.app import LIMITS, get_inputs, next_patient_id, validate_inputs
+from src.database import save_assessment
 
 
 def valid_inputs():
@@ -29,3 +30,11 @@ def test_form_returns_the_8_feature_names():
     expected = set(valid_inputs())
     assert set(get_inputs()) == expected
     assert set(LIMITS) == expected
+
+
+def test_patient_ids_do_not_repeat(tmp_path):
+    db = tmp_path / "test.db"
+    assert next_patient_id(db) == "P001"
+    result = {"risk_percent": 10.0, "risk_level": "Low"}
+    save_assessment({"patient_id": "P001", "name": "Test"}, valid_inputs(), result, db)
+    assert next_patient_id(db) == "P002"
