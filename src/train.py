@@ -13,7 +13,6 @@ from pathlib import Path
 
 import joblib
 import mlflow
-import pandas as pd
 from lightgbm import LGBMClassifier
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
@@ -26,31 +25,10 @@ from xgboost import XGBClassifier
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from src.preprocess import clean_data, load_data, split_data  # noqa: E402
+
 DEFAULT_DATA = ROOT / "data" / "diabetes.csv"
 DEFAULT_MODEL = ROOT / "models" / "model.pkl"
-
-try:
-    from src.preprocess import clean_data, load_data, split_data
-except ImportError:
-    # TEMPORARY: used only until Member 2's preprocess.py is merged.
-    # After that merge, this whole block is skipped and can be deleted.
-    from sklearn.model_selection import train_test_split
-
-    ZERO_AS_MISSING = ["Glucose", "BloodPressure", "SkinThickness", "Insulin", "BMI"]
-
-    def load_data(path):
-        return pd.read_csv(path)
-
-    def clean_data(df):
-        df = df.copy()
-        for col in ZERO_AS_MISSING:
-            df[col] = df[col].replace(0, df[col].median())
-        return df
-
-    def split_data(df):
-        X = df.drop(columns="Outcome")
-        y = df["Outcome"]
-        return train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
 
 
 def train_models(X_train, y_train):
