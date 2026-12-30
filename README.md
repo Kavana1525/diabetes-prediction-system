@@ -1,5 +1,7 @@
 # Diabetes Prediction and Healthcare Support System
 
+Live app: https://diabetes-prediction-cicd.streamlit.app
+
 A machine learning web app that estimates a person's diabetes risk (Low, Moderate or High) from 8 health values.
 
 > **Disclaimer:** This is a student project for preliminary risk screening. It is not a medical diagnosis. Only a healthcare professional can diagnose diabetes. Only dummy patient data is used.
@@ -8,7 +10,7 @@ A machine learning web app that estimates a person's diabetes risk (Low, Moderat
 
 ## What it does
 - Predicts diabetes risk with a percentage and a Low / Moderate / High level (in the app)
-- Has modules for health insights, PDF reports and assessment history (SQLite), still to be connected to the app
+- Shows health insights, creates PDF reports and keeps assessment history (SQLite)
 
 ## Dataset
 [Pima Indians Diabetes Database](https://www.kaggle.com/datasets/uciml/pima-indians-diabetes-database) (Kaggle, by UCI Machine Learning): 768 rows, 8 health features and an Outcome column. It covers women aged 21 and above from one population, so the model is not a general predictor.

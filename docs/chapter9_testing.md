@@ -32,3 +32,14 @@ whole flow using temporary files. Jenkins runs the tests on every build.
 
 Its recall is 0.630, so it misses some positive cases. The system is only a
 screening aid and not a medical diagnosis.
+
+## Deployed App Testing (30-12-2026)
+
+The live app was tested with dummy data for a patient named Test Patient.
+
+| Test | Result |
+|---|---|
+| Low case: Glucose 90, BMI 22, Age 25 | Low risk (0.0%), with health insights |
+| High case: Glucose 180, BMI 38, Age 52 | High risk (82.8%), with health insights |
+| PDF report (high case) | Downloaded and matched the entered values |
+| History page | Listed the low and high assessments |
