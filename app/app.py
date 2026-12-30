@@ -83,13 +83,24 @@ def next_patient_id(db_path=DB_PATH):
     return f"P{(highest or 0) + 1:03d}"
 
 
+def patient_id_for(name, db_path=DB_PATH):
+    """Reuse the ID saved for this name, otherwise give the next new one."""
+    init_db(db_path)
+    with closing(sqlite3.connect(db_path)) as connection:
+        row = connection.execute(
+            "SELECT patient_id FROM assessments WHERE LOWER(name) = LOWER(?) ORDER BY id",
+            (name,),
+        ).fetchone()
+    return row[0] if row else next_patient_id(db_path)
+
+
 def register_patient():
     """Show the name box and keep the patient for the whole session."""
     name = st.text_input("Patient name (dummy names only)")
     if st.button("Register"):
         if name.strip():
             st.session_state["patient"] = {
-                "patient_id": next_patient_id(),
+                "patient_id": patient_id_for(name.strip()),
                 "name": name.strip(),
             }
             st.session_state.pop("last", None)  # forget the previous patient's result
@@ -152,6 +163,7 @@ def main():
     """Build the page: disclaimer, registration, then the chosen page."""
     st.title("Diabetes Risk Screening")
     st.info(DISCLAIMER)
+    st.caption("This screening is only for women aged 21 and above.")
     page = st.sidebar.radio("Page", ["Assessment", "History"])
 
     patient = register_patient()
